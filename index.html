@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Website</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">📋 Attendance Website</div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('attendance')">Mark Attendance</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('manage')">Manage Students</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('history')">History</a></li>
+                <li><a href="#" class="nav-link logout" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <section id="login" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>Attendance System</h1>
+                <p class="subtitle">Welcome to the College Attendance Portal</p>
+                
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="Enter your username" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Enter your password" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+
+                <p class="login-footer">
+                    Demo: Use any username and password to login
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <h1 class="page-title">Dashboard</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p class="stat-value" id="totalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Present Today</h3>
+                    <p class="stat-value" id="presentToday">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Absent Today</h3>
+                    <p class="stat-value" id="absentToday">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance %</h3>
+                    <p class="stat-value" id="attendancePercent">0%</p>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="card">
+                    <h2>Recent Attendance</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentAttendance">
+                            <tr>
+                                <td colspan="4" class="text-center">No records found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mark Attendance Page -->
+    <section id="attendance" class="page">
+        <div class="container">
+            <h1 class="page-title">Mark Attendance</h1>
+
+            <div class="card">
+                <div class="attendance-header">
+                    <div class="form-group">
+                        <label for="attendanceDate">Select Date</label>
+                        <input 
+                            type="date" 
+                            id="attendanceDate"
+                            onchange="updateAttendanceDisplay()"
+                        >
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceList">
+                            <tr>
+                                <td colspan="4" class="text-center">No students added yet. Add students from Manage Students page.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="markAllPresent()">Mark All Present</button>
+                    <button class="btn btn-danger" onclick="markAllAbsent()">Mark All Absent</button>
+                    <button class="btn btn-primary" onclick="saveAttendance()">Save Attendance</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manage Students Page -->
+    <section id="manage" class="page">
+        <div class="container">
+            <h1 class="page-title">Manage Students</h1>
+
+            <div class="card add-student-card">
+                <h2>Add New Student</h2>
+                <form onsubmit="addStudent(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rollNo">Roll Number</label>
+                            <input 
+                                type="text" 
+                                id="rollNo" 
+                                placeholder="e.g., 001" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentName">Name</label>
+                            <input 
+                                type="text" 
+                                id="studentName" 
+                                placeholder="Enter student name" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentEmail">Email</label>
+                            <input 
+                                type="email" 
+                                id="studentEmail" 
+                                placeholder="Enter email" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Student List</h2>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                            <tr>
+                                <td colspan="4" class="text-center">No students added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attendance History Page -->
+    <section id="history" class="page">
+        <div class="container">
+            <h1 class="page-title">Attendance History</h1>
+
+            <div class="card">
+                <div class="history-filters">
+                    <div class="form-group">
+                        <label for="filterStudent">Filter by Student</label>
+                        <select id="filterStudent" onchange="filterHistory()">
+                            <option value="">All Students</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterMonth">Filter by Month</label>
+                        <input 
+                            type="month" 
+                            id="filterMonth"
+                            onchange="filterHistory()"
+                        >
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="exportHistory()">Export as CSV</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table history-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyList">
+                            <tr>
+                                <td colspan="4" class="text-center">No attendance records found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
